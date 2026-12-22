@@ -1,16 +1,16 @@
 {
   "repository": "https://github.com/wdetorres/brain-companion",
-  "revision": "6f6b97439092fde0c0942d7f6503789ae21f56fc",
+  "revision": "a7f40c5d0036f474d8978fed15e33b17f31744e0",
   "files": {
-    "skills/brain-capture/SKILL.md": "b398024f910834e60052bf95c725aac54075991430e3c68fbb536d00a09e0596",
+    "skills/brain-capture/SKILL.md": "0d3e664ad26774a4350afc058c4707d83a93f255fcdfcdeecbac67351fd27425",
     "skills/brain-capture/agents/openai.yaml": "2810faf12839dc830ea3a041bc0c5bc5036092916649aa51268f6a6386560564",
-    "skills/brain-capture/references/write-outcomes.md": "8f376b594b496eb6b58d6d101ef97013194aaa470475875eb3f618725af32bfc",
-    "skills/brain-maintain/SKILL.md": "d668f9af4a2e39566d1a9d9d14a50df5bb2a2735cf2b8915b4f1fe29fab4283c",
+    "skills/brain-capture/references/write-outcomes.md": "3134e85cdd4227e2181c2dff625b91d437062f2a40b97f693f2ce329f9f4b164",
+    "skills/brain-maintain/SKILL.md": "a08cb660f39946fc50d78d023e3a85f9e085d41a6dbf74404c1851a7f293bc32",
     "skills/brain-maintain/agents/openai.yaml": "5daa1c71a5bc8e2d4bb00d92e6b557b6e86350dd6f2ae7983409a11c81b82969",
-    "skills/brain-recall/SKILL.md": "447034d267e8b731a3d736a800fefb0879e9d667227cb8e87ad0730deffecdb4",
+    "skills/brain-recall/SKILL.md": "9ca22f072601815e02e9f08b5e35b1cdad1ddbf9e32ae606e306f73e946f21f2",
     "skills/brain-recall/agents/openai.yaml": "2a43e90a6309ac238f84ec108c9385c3da621d0dc5574ee7249a9d8690e956bf",
-    "skills/brain-review/SKILL.md": "1e6bd99693420cb6dbbfb15f600a6ba3875037c22a3713b219dcf36c9086c1a1",
+    "skills/brain-review/SKILL.md": "aac6bb1fef78f200f820cf78928a5ff4c5169535d15cc73b7545e1db5fbbe1ca",
     "skills/brain-review/agents/openai.yaml": "c3b0dccd0731a0bf66df16482c5396e7c037d661db2646c658c7a7f00118ead8",
-    "skills/brain-review/references/review-actions.md": "e0d0f71202011df5635cc0bb477754603ab55baafb201d8cbd84b6569459f816"
+    "skills/brain-review/references/review-actions.md": "607043fd973a43d865e551e5c285d3380302884313e3c9ec15112b303aff7af6"
   }
 }
