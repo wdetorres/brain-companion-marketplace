@@ -65,6 +65,31 @@ class PackagingTests(unittest.TestCase):
             self.build("https://another.example.invalid/mcp")
         self.assertEqual(before, {name: (self.output / name).read_bytes() for name in expected})
 
+    def test_mixed_client_profiles_in_both_packages(self):
+        self.build()
+        for directory in (ROOT / "plugins/brain-workflows", self.output / "plugins/brain-companion"):
+            for host in ("claude", "codex"):
+                manifest = json.loads((directory / f".{host}-plugin/plugin.json").read_text())
+                self.assertEqual(manifest["version"], "0.4.0")
+            for skill in ("capture", "recall", "review", "maintain"):
+                instructions = (directory / f"skills/brain-{skill}/SKILL.md").read_text()
+                for required in ("V2", "authenticated", "search", "inspect", "memoryId", "Legacy",
+                                 "brain_status", "Scheduled MCP-only", "recorded", "Stop here for V2"):
+                    self.assertIn(required.casefold(), instructions.casefold(), skill)
+            capture = directory / "skills/brain-capture"
+            instructions = (capture / "SKILL.md").read_text()
+            v2, legacy = instructions.split("## Legacy capture only")
+            for required in ("containsClientData: false", "observedAt", "Skip Jev", "idempotencyKey"):
+                self.assertIn(required, v2)
+            self.assertNotIn("assess_memory", v2)
+            self.assertNotIn("`promote`", v2)
+            for required in ("allowPrivateSynthesis", "expectedDestinationRevision", "assess_memory"):
+                self.assertIn(required, legacy)
+            outcomes = (capture / "references/write-outcomes.md").read_text()
+            for required in ("external checkpoint before acknowledging", "progress.resolution.operationId",
+                             "assessment.id", "RETENTION_DENIED", "KEY_REUSED"):
+                self.assertIn(required, outcomes)
+
     def test_invalid_endpoints_do_not_create_output(self):
         for url in ("", "http://brain.invalid/mcp", "https:///mcp", "https://user:secret@brain.invalid/mcp",
                     "https://brain.invalid/mcp?token=secret", "https://brain.invalid/mcp#secret",
