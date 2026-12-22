@@ -70,7 +70,7 @@ class PackagingTests(unittest.TestCase):
         for directory in (ROOT / "plugins/brain-workflows", self.output / "plugins/brain-companion"):
             for host in ("claude", "codex"):
                 manifest = json.loads((directory / f".{host}-plugin/plugin.json").read_text())
-                self.assertEqual(manifest["version"], "0.4.0")
+                self.assertEqual(manifest["version"], "0.5.0")
             for skill in ("capture", "recall", "review", "maintain"):
                 instructions = (directory / f"skills/brain-{skill}/SKILL.md").read_text()
                 for required in ("V2", "authenticated", "search", "inspect", "memoryId", "Legacy",
@@ -89,6 +89,28 @@ class PackagingTests(unittest.TestCase):
             for required in ("external checkpoint before acknowledging", "progress.resolution.operationId",
                              "assessment.id", "RETENTION_DENIED", "KEY_REUSED"):
                 self.assertIn(required, outcomes)
+
+    def test_inbox_filing_requires_live_legacy_capability(self):
+        self.build()
+        for directory in (ROOT / "plugins/brain-workflows", self.output / "plugins/brain-companion"):
+            skills = directory / "skills"
+            for name in ("capture", "review", "maintain", "recall"):
+                instruction = (skills / f"brain-{name}/SKILL.md").read_text()
+                v2, legacy = instruction.split("## Legacy ", 1)
+                self.assertNotIn("filingIntent", v2)
+                self.assertNotIn("legacyInbox", v2)
+                self.assertIn("brain_status.filing.legacyInbox", legacy)
+            capture = (skills / "brain-capture/SKILL.md").read_text()
+            for key in ('filingIntent: "auto"', 'filingIntent: "manual"', "expectedRevision: null",
+                        "status: inbox", "confidence: verified", "review_reason", "00 Inbox/"):
+                self.assertIn(key, capture)
+            outcomes = (skills / "brain-capture/references/write-outcomes.md").read_text()
+            for key in ("inspect(operationId)", "inspect(path)", "search", "filingResult", "applied",
+                        "source revision", "external checkpoint"):
+                self.assertIn(key, outcomes)
+            review = (skills / "brain-review/references/review-actions.md").read_text()
+            self.assertIn("legacyInbox", review)
+            self.assertIn("filingIntent", review)
 
     def test_invalid_endpoints_do_not_create_output(self):
         for url in ("", "http://brain.invalid/mcp", "https:///mcp", "https://user:secret@brain.invalid/mcp",

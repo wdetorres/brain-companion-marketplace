@@ -17,15 +17,17 @@ The plugin connects to `https://brain.wilsondetorres.com/mcp` through your clien
 
 The application, MCP server and canonical skill source remain in [brain-companion](https://github.com/wdetorres/brain-companion).
 
-## Assessment and commit workflow
+## Capture and filing
 
-Version `0.3.0` updates the four skills for source verification → `assess_memory` → agent decision → direct `remember`/`promote`. Jev supplies quality and lifecycle advice; its scores never veto an authorized write. Genuine uncertainty can use Inbox with a reason, while interrupted candidates remain shared assessment work. The existing authorized review job can resume ready exceptions without repeatedly reassessing unchanged evidence. Bounded `undo_memory` requires an owner reversal request or an already-authorized reversal task.
+Version `0.5.0` follows the live, authenticated MCP contract. A V2 reader uses `search` and `inspect`. A V2 writer also has `remember` for sourced contributions. V2 filing belongs to the service.
 
-**Release dependency:** deploy the matching Brain Companion backend exposing `assess_memory` and `undo_memory` before publishing/installing this package. Discover capabilities on the connected endpoint; a missing tool is an upgrade gap, not permission to bypass checks through local writes. This package does not deploy the backend, enable new action scopes, configure a scheduler or prove automatic pickup. See [validation and activation limits](docs/validation.md).
+Legacy clients check `brain_status`. In Inbox-first mode with `brain_status.filing.legacyInbox` true, a new verified standalone private summary can use `filingIntent: "auto"`. Verify the applied Inbox operation, saved note and search result. The service handles later placement and links. Use `filingIntent: "manual"` for authorized staged updates, explicit owner filing or genuine holds. Omit the field when the flag is absent or false. Existing direct and client-owned workflows retain their permissions and checks.
+
+Keep private synthesis out of Jev. Missing access, policy conflicts and failed readback leave work pending. Installing the plugin preserves the source owner's schedules, authorizations and checkpoint requirements. See [validation and activation limits](docs/validation.md).
 
 ## Install the hosted bundle
 
-The public catalog contains `brain-workflows` version `0.3.0`: four skills plus the `brain-companion` MCP server.
+The `brain-workflows` package contains four skills plus the `brain-companion` MCP connection.
 
 ```sh
 # Claude Code
@@ -67,7 +69,7 @@ codex plugin add brain-companion@brain-companion-local
 
 Keep the generated directory available for future marketplace refreshes. `dist/` is ignored by Git because its configuration belongs to you. Rebuild into a new directory; the builder refuses to overwrite an existing package. Discard an incomplete build if the command fails. Choose one installation route to avoid duplicate skills.
 
-Installation, OAuth and successful tool calls are separate checks. In a fresh session, verify the four skills, authenticate with the intended Brain owner, then call only `brain_status`, bounded `search` and `inspect` to confirm the expected Brain and policy. Installing these skills does not authorize writes or activate a collector.
+Installation, OAuth and successful tool calls are separate checks. In a fresh session, verify the four skills, authenticate with the intended Brain owner, then confirm the expected Brain and policy using bounded `search` and `inspect`. Legacy clients also call `brain_status`. Installing these skills does not authorize writes or activate a collector.
 
 ## Client support and hooks
 
