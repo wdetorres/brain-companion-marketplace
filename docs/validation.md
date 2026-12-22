@@ -1,6 +1,12 @@
 # Package validation
 
-## Version 0.3.0 assessment workflow
+## Version 0.5.0 filing checks
+
+Run `python3 -m unittest discover -s tests -v`. The package tests compare both host manifests, skill hashes, generated custom bundles and the separate V2 and legacy instructions. They check the enabled Inbox-first branch and the existing read-only boundaries. The endpoint override test uses a synthetic address and never connects.
+
+A package check cannot confirm a live filing worker, source collector, effective grant, installed client reload or device sync. Check discovery read-only after authentication. Only test writes on an authorized synthetic instance. Confirm an automatic Inbox delivery by operation, note and search before assessing later filing. Check that a manual stage stays client-owned and that earlier servers omit the unsupported field.
+
+## Historical version 0.3.0 assessment workflow
 
 The four canonical skills and their reference files are copied byte-for-byte from application commit `6f6b97439092fde0c0942d7f6503789ae21f56fc`; `source.json` records the full revision and SHA-256 hashes of all ten distributed files. Both client manifests use `0.3.0`.
 
