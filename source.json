@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/wdetorres/brain-companion",
-  "revision": "a7f40c5d0036f474d8978fed15e33b17f31744e0",
+  "revision": "23e07ce94c4499a4459104046cdc934bcc825706",
   "files": {
     "skills/brain-capture/SKILL.md": "0d3e664ad26774a4350afc058c4707d83a93f255fcdfcdeecbac67351fd27425",
     "skills/brain-capture/agents/openai.yaml": "2810faf12839dc830ea3a041bc0c5bc5036092916649aa51268f6a6386560564",
